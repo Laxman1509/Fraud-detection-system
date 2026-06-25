@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="950" viewBox="0 0 1500 950">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 32px Arial, sans-serif; fill: #0f172a; }
+      .system-title { font: 700 20px Arial, sans-serif; fill: #1e293b; }
+      .actor-text { font: 700 16px Arial, sans-serif; fill: #0f172a; }
+      .usecase-text { font: 700 15px Arial, sans-serif; fill: #0f172a; }
+      .note { font: 13px Arial, sans-serif; fill: #475569; }
+      .boundary { fill: #ffffff; stroke: #94a3b8; stroke-width: 2.5; rx: 24; }
+      .usecase { fill: #e0f2fe; stroke: #0284c7; stroke-width: 2.2; }
+      .core { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.2; }
+      .alert { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.2; }
+      .assoc { stroke: #334155; stroke-width: 2.2; fill: none; }
+      .include { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#arrow); stroke-dasharray: 7 5; }
+      .stick { stroke: #0f172a; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="950" fill="#f8fafc"/>
+  <text x="750" y="54" text-anchor="middle" class="title">Use Case Diagram - Fraud Detection System</text>
+
+  <rect x="345" y="105" width="810" height="760" class="boundary"/>
+  <text x="750" y="145" text-anchor="middle" class="system-title">Fraud Detection System</text>
+
+  <g id="user-actor">
+    <circle cx="160" cy="300" r="28" class="stick"/>
+    <path d="M160 328 L160 405 M112 360 L208 360 M160 405 L118 475 M160 405 L202 475" class="stick"/>
+    <text x="160" y="515" text-anchor="middle" class="actor-text">User / Demo Operator</text>
+  </g>
+
+  <g id="evaluator-actor">
+    <circle cx="1340" cy="300" r="28" class="stick"/>
+    <path d="M1340 328 L1340 405 M1292 360 L1388 360 M1340 405 L1298 475 M1340 405 L1382 475" class="stick"/>
+    <text x="1340" y="515" text-anchor="middle" class="actor-text">Project Evaluator / Admin</text>
+  </g>
+
+  <ellipse cx="555" cy="235" rx="145" ry="48" class="usecase"/>
+  <text x="555" y="241" text-anchor="middle" class="usecase-text">Submit Transaction</text>
+
+  <ellipse cx="555" cy="370" rx="145" ry="48" class="usecase"/>
+  <text x="555" y="376" text-anchor="middle" class="usecase-text">Track Transaction Status</text>
+
+  <ellipse cx="555" cy="505" rx="145" ry="48" class="usecase"/>
+  <text x="555" y="511" text-anchor="middle" class="usecase-text">Search Transaction Audit</text>
+
+  <ellipse cx="555" cy="640" rx="145" ry="48" class="usecase"/>
+  <text x="555" y="646" text-anchor="middle" class="usecase-text">View Recent Audit Logs</text>
+
+  <ellipse cx="945" cy="235" rx="145" ry="48" class="usecase"/>
+  <text x="945" y="241" text-anchor="middle" class="usecase-text">View Dashboard Overview</text>
+
+  <ellipse cx="945" cy="370" rx="145" ry="48" class="core"/>
+  <text x="945" y="376" text-anchor="middle" class="usecase-text">Analyze Fraud Risk</text>
+
+  <ellipse cx="945" cy="505" rx="145" ry="48" class="core"/>
+  <text x="945" y="511" text-anchor="middle" class="usecase-text">Generate Fraud Decision</text>
+
+  <ellipse cx="945" cy="640" rx="145" ry="48" class="alert"/>
+  <text x="945" y="646" text-anchor="middle" class="usecase-text">Raise Fraud Alert</text>
+
+  <path d="M208 310 L415 235" class="assoc"/>
+  <path d="M208 365 L415 370" class="assoc"/>
+  <path d="M208 430 L415 505" class="assoc"/>
+
+  <path d="M1292 280 L1090 235" class="assoc"/>
+  <path d="M1292 370 L700 640" class="assoc"/>
+  <path d="M1292 440 L700 505" class="assoc"/>
+
+  <path d="M700 235 C760 250, 815 295, 870 340" class="include"/>
+  <text x="790" y="270" text-anchor="middle" class="note">&lt;&lt;include&gt;&gt;</text>
+
+  <path d="M945 418 L945 457" class="include"/>
+  <text x="1015" y="442" text-anchor="middle" class="note">&lt;&lt;include&gt;&gt;</text>
+
+  <path d="M945 553 L945 592" class="include"/>
+  <text x="1015" y="577" text-anchor="middle" class="note">&lt;&lt;extend&gt;&gt;</text>
+
+  <rect x="410" y="745" width="680" height="80" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+  <text x="750" y="778" text-anchor="middle" class="note">Main users submit and track transactions. Evaluators review dashboard and audit records.</text>
+  <text x="750" y="805" text-anchor="middle" class="note">Fraud analysis, decision generation, and alert raising are internal system use cases.</text>
+</svg>
+

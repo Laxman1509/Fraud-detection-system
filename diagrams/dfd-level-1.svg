@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #0f172a; }
+      .label { font: 700 15px Arial, sans-serif; fill: #0f172a; }
+      .small { font: 13px Arial, sans-serif; fill: #334155; }
+      .entity { fill: #e0f2fe; stroke: #0284c7; stroke-width: 2; rx: 10; }
+      .process { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+      .store { fill: #fef3c7; stroke: #d97706; stroke-width: 2; rx: 8; }
+      .line { stroke: #334155; stroke-width: 1.9; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1500" height="900" fill="#f8fafc"/>
+  <text x="750" y="48" text-anchor="middle" class="title">DFD Level 1 - Fraud Detection System</text>
+
+  <rect x="50" y="120" width="170" height="80" class="entity"/>
+  <text x="135" y="166" text-anchor="middle" class="label">User</text>
+
+  <rect x="50" y="690" width="170" height="80" class="entity"/>
+  <text x="135" y="736" text-anchor="middle" class="label">Dashboard</text>
+
+  <circle cx="365" cy="160" r="70" class="process"/>
+  <text x="365" y="147" text-anchor="middle" class="label">1.0 Receive</text>
+  <text x="365" y="168" text-anchor="middle" class="label">Transaction</text>
+
+  <circle cx="600" cy="160" r="75" class="process"/>
+  <text x="600" y="144" text-anchor="middle" class="label">2.0 Validate</text>
+  <text x="600" y="165" text-anchor="middle" class="label">and Reserve</text>
+  <text x="600" y="186" text-anchor="middle" class="label">Transaction</text>
+
+  <circle cx="850" cy="160" r="75" class="process"/>
+  <text x="850" y="145" text-anchor="middle" class="label">3.0 Queue</text>
+  <text x="850" y="166" text-anchor="middle" class="label">Transaction</text>
+  <text x="850" y="187" text-anchor="middle" class="label">Event</text>
+
+  <circle cx="1100" cy="355" r="82" class="process"/>
+  <text x="1100" y="339" text-anchor="middle" class="label">4.0 Analyze</text>
+  <text x="1100" y="360" text-anchor="middle" class="label">Fraud Risk</text>
+  <text x="1100" y="382" text-anchor="middle" class="small">Rules + behavior</text>
+
+  <circle cx="850" cy="565" r="82" class="process"/>
+  <text x="850" y="548" text-anchor="middle" class="label">5.0 Save Audit</text>
+  <text x="850" y="569" text-anchor="middle" class="label">and Update</text>
+  <text x="850" y="590" text-anchor="middle" class="label">Status</text>
+
+  <circle cx="455" cy="730" r="82" class="process"/>
+  <text x="455" y="710" text-anchor="middle" class="label">6.0 Provide</text>
+  <text x="455" y="731" text-anchor="middle" class="label">Status and</text>
+  <text x="455" y="752" text-anchor="middle" class="label">Dashboard Data</text>
+
+  <rect x="500" y="340" width="210" height="90" class="store"/>
+  <text x="605" y="378" text-anchor="middle" class="label">D1 Redis Cache</text>
+  <text x="605" y="403" text-anchor="middle" class="small">status, duplicate, profile</text>
+
+  <rect x="1010" y="115" width="210" height="90" class="store"/>
+  <text x="1115" y="153" text-anchor="middle" class="label">D2 Kafka Topic</text>
+  <text x="1115" y="178" text-anchor="middle" class="small">fraud-transactions</text>
+
+  <rect x="1040" y="650" width="230" height="100" class="store"/>
+  <text x="1155" y="693" text-anchor="middle" class="label">D3 PostgreSQL</text>
+  <text x="1155" y="718" text-anchor="middle" class="small">audit_logs</text>
+
+  <path d="M 220 160 L 295 160" class="line"/>
+  <text x="258" y="145" text-anchor="middle" class="small">transaction data</text>
+  <path d="M 435 160 L 525 160" class="line"/>
+  <text x="480" y="142" text-anchor="middle" class="small">request</text>
+  <path d="M 600 235 L 600 340" class="line"/>
+  <text x="688" y="290" text-anchor="middle" class="small">reserve / check duplicate</text>
+  <path d="M 675 160 L 775 160" class="line"/>
+  <text x="725" y="142" text-anchor="middle" class="small">accepted</text>
+  <path d="M 925 160 L 1010 160" class="line"/>
+  <text x="966" y="142" text-anchor="middle" class="small">event</text>
+  <path d="M 1115 205 L 1105 273" class="line"/>
+  <text x="1195" y="247" text-anchor="middle" class="small">queued event</text>
+  <path d="M 1020 383 C 900 410, 790 410, 710 392" class="line"/>
+  <text x="865" y="433" text-anchor="middle" class="small">velocity / profile lookup</text>
+  <path d="M 1050 420 C 1010 478, 950 520, 912 540" class="line"/>
+  <text x="1015" y="512" text-anchor="middle" class="small">score, decision, rules</text>
+  <path d="M 892 635 L 1070 650" class="line"/>
+  <text x="985" y="625" text-anchor="middle" class="small">audit record</text>
+  <path d="M 785 540 C 695 500, 635 455, 610 430" class="line"/>
+  <text x="700" y="520" text-anchor="middle" class="small">processed status</text>
+  <path d="M 220 730 L 373 730" class="line"/>
+  <text x="296" y="712" text-anchor="middle" class="small">status/audit request</text>
+  <path d="M 490 654 C 520 570, 560 485, 590 430" class="line"/>
+  <text x="500" y="535" text-anchor="middle" class="small">read status</text>
+  <path d="M 537 730 C 700 760, 895 760, 1040 720" class="line"/>
+  <text x="780" y="795" text-anchor="middle" class="small">read audit and counts</text>
+  <path d="M 373 760 C 300 795, 250 780, 220 745" class="line"/>
+  <text x="305" y="828" text-anchor="middle" class="small">status, logs, counts</text>
+</svg>
+

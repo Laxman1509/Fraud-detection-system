@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #0f172a; }
+      .label { font: 600 17px Arial, sans-serif; fill: #0f172a; }
+      .small { font: 14px Arial, sans-serif; fill: #334155; }
+      .box { fill: #e0f2fe; stroke: #0284c7; stroke-width: 2; rx: 12; }
+      .process { fill: #dcfce7; stroke: #16a34a; stroke-width: 3; }
+      .store { fill: #fef3c7; stroke: #d97706; stroke-width: 2; rx: 8; }
+      .line { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="620" fill="#f8fafc"/>
+  <text x="600" y="50" text-anchor="middle" class="title">DFD Level 0 - Fraud Detection System</text>
+
+  <rect x="70" y="170" width="220" height="100" class="box"/>
+  <text x="180" y="212" text-anchor="middle" class="label">User</text>
+  <text x="180" y="238" text-anchor="middle" class="small">Submits transaction</text>
+
+  <rect x="70" y="370" width="220" height="100" class="box"/>
+  <text x="180" y="412" text-anchor="middle" class="label">Dashboard Viewer</text>
+  <text x="180" y="438" text-anchor="middle" class="small">Views status and audit</text>
+
+  <circle cx="600" cy="310" r="120" class="process"/>
+  <text x="600" y="292" text-anchor="middle" class="label">Fraud Detection</text>
+  <text x="600" y="318" text-anchor="middle" class="label">System</text>
+  <text x="600" y="348" text-anchor="middle" class="small">Risk analysis and audit flow</text>
+
+  <rect x="900" y="250" width="240" height="120" class="store"/>
+  <text x="1020" y="300" text-anchor="middle" class="label">PostgreSQL</text>
+  <text x="1020" y="326" text-anchor="middle" class="small">Audit Database</text>
+
+  <path d="M 290 210 C 380 200, 430 230, 490 260" class="line"/>
+  <text x="388" y="198" text-anchor="middle" class="small">Transaction details</text>
+
+  <path d="M 500 350 C 420 390, 350 395, 290 410" class="line"/>
+  <text x="395" y="430" text-anchor="middle" class="small">Acknowledgement, status, decision</text>
+
+  <path d="M 290 420 C 390 445, 460 405, 520 360" class="line"/>
+  <text x="405" y="470" text-anchor="middle" class="small">Dashboard / audit request</text>
+
+  <path d="M 710 310 L 900 310" class="line"/>
+  <text x="805" y="290" text-anchor="middle" class="small">Store audit record</text>
+
+  <path d="M 900 345 C 820 410, 745 410, 675 385" class="line"/>
+  <text x="790" y="438" text-anchor="middle" class="small">Audit history</text>
+</svg>
+
